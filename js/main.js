@@ -1,36 +1,94 @@
-// スマホのメニュー開閉だけ
+// SOHA の動き（4つだけ）
+// 1つ目: メニューの開け閉め  2つ目: スクロールでふわっと出す
+// 3つ目: 画面下の相談ボタンの出し入れ  4つ目: 実績の画面見本の「1 / 3」表示
+// JavaScriptが動かなくても、文字とリンクは全部見えるように作っています。
 (function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---------- 1つ目: 全画面メニュー ---------- */
   var button = document.querySelector('.menu-button');
   var nav = document.getElementById('site-nav');
-  if (!button || !nav) return;
-
-  // JSが動いたときだけメニューを畳む（動かないときは最初から見えている）
-  document.documentElement.classList.add('js');
 
   function setOpen(open) {
+    if (!button || !nav) return;
     button.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
+    document.body.classList.toggle('is-locked', open);
+    updateFloat();
   }
 
-  button.addEventListener('click', function () {
-    setOpen(button.getAttribute('aria-expanded') !== 'true');
-  });
+  if (button && nav) {
+    button.addEventListener('click', function () {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+    // メニューの中のリンクを押したら閉じる
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    // Escキーで閉じる
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
 
-  // メニューの中のリンクを押したら閉じる
-  nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setOpen(false);
-  });
+  /* ---------- 2つ目: スクロールでふわっと出す ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    root.classList.add('motion');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
 
-  // Escキーで閉じる
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      button.focus();
-    }
-  });
+  /* ---------- 3つ目: 画面下の相談ボタン ---------- */
+  // 最初の画面（または冒頭）を過ぎたら出し、締めの相談ボタンが見えたら隠す
+  var floatCta = document.querySelector('.float-cta');
+  var floatLink = floatCta && floatCta.querySelector('a');
+  var start = document.getElementById('top');
+  var contact = document.getElementById('contact');
+  var ticking = false;
 
-  // 画面が広くなったら（向きを変えたときなど）閉じた状態に戻す
-  window.matchMedia('(min-width: 768px)').addEventListener('change', function () {
-    setOpen(false);
+  function updateFloat() {
+    ticking = false;
+    if (!floatCta || !start || !contact) return;
+    var passedStart = start.getBoundingClientRect().bottom < 0;
+    var beforeContact = contact.getBoundingClientRect().top > window.innerHeight;
+    var menuOpen = root.classList.contains('menu-open');
+    var show = passedStart && beforeContact && !menuOpen;
+    floatCta.classList.toggle('is-shown', show);
+    floatCta.setAttribute('aria-hidden', String(!show));
+    if (floatLink) floatLink.tabIndex = show ? 0 : -1;
+  }
+
+  if (floatCta) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateFloat); }
+    }, { passive: true });
+    window.addEventListener('resize', updateFloat);
+    updateFloat();
+  }
+
+  /* ---------- 4つ目: 実績の画面見本の「1 / 3」 ---------- */
+  document.querySelectorAll('.shots').forEach(function (shots) {
+    var track = shots.querySelector('.shots__track');
+    var now = shots.querySelector('.shots__now');
+    if (!track || !now) return;
+    track.addEventListener('scroll', function () {
+      var item = track.querySelector('li');
+      if (!item) return;
+      var step = item.getBoundingClientRect().width; // 画像どうしのすき間は無し
+      now.textContent = String(Math.round(track.scrollLeft / step) + 1);
+    }, { passive: true });
   });
 })();

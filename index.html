@@ -20,107 +20,217 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
 
+  <!-- 上の帯：左にSOHA、右にメニューボタン -->
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="SOHA トップへ">SOHA</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-button__text">MENU</span>
       <span class="menu-button__bars" aria-hidden="true"></span>
-      <span class="menu-button__label">メニュー</span>
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="サイト内">
-      <ul>
-        <li><a href="#services">できること</a></li>
-        <li><a href="#flow">制作の流れ</a></li>
-        <li><a href="#faq">よくある質問</a></li>
-        <li><a href="works.html">制作実績</a></li>
-        <li><a class="site-nav__cta" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">相談する</a></li>
-      </ul>
-    </nav>
   </header>
 
+  <!-- 全画面メニュー -->
+  <nav class="site-nav" id="site-nav" aria-label="サイト内">
+    <ol>
+      <li><a href="#services"><span>01</span>できること</a></li>
+      <li><a href="#works"><span>02</span>制作実績</a></li>
+      <li><a href="#flow"><span>03</span>制作の流れ</a></li>
+      <li><a href="#faq"><span>04</span>よくある質問</a></li>
+    </ol>
+    <div class="site-nav__cta">
+      <a class="button button--light button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+    </div>
+  </nav>
+
   <main id="main">
-    <!-- 1. 最初の画面 -->
-    <section class="hero">
+    <!-- 最初の画面 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__inner">
-        <h1 class="hero__title">神戸のお店のホームページと、<br>スマホまわりをまとめて整えます。</h1>
-        <p class="hero__lead">お店の名前で検索されたとき、<br>ちゃんと伝わるページを。</p>
-        <div class="hero__actions">
-          <a class="button button--accent" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">相談する（公式LINE）</a>
-          <a class="button button--ghost" href="works.html">制作実績を見る</a>
+        <span class="label reveal">Web Design Studio / Kobe</span>
+        <h1 class="hero__title keep reveal" id="hero-title">神戸のお店を、<br>スマホで<br>選ばれる店に。</h1>
+        <p class="hero__lead reveal">検索されたとき、ちゃんと伝わる。<br>ホームページとスマホまわりを、<br>まとめて整えます。</p>
+        <div class="hero__actions reveal">
+          <a class="button button--primary" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
         </div>
       </div>
-      <ul class="hero__stack" aria-label="整えるもの">
-        <li>ホームページ</li>
-        <li>Googleマップ</li>
-        <li>Instagram</li>
-        <li>LINE公式</li>
-      </ul>
     </section>
 
-    <!-- 2. できること -->
+    <!-- 01 できること -->
     <section class="section" id="services" aria-labelledby="services-title">
-      <h2 class="section__title" id="services-title">できること</h2>
-      <ul class="services">
-        <li class="service">
-          <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
-          <h3 class="service__name">ホームページ制作</h3>
-        </li>
-        <li class="service">
-          <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>
-          <h3 class="service__name">LP制作</h3>
-        </li>
-        <li class="service">
-          <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-          <h3 class="service__name">Googleマップの店舗情報の整理</h3>
-        </li>
-        <li class="service">
-          <svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 4-3.6 7-8 7-1 0-2-.15-2.9-.45L5 19.5l1.1-3.3C4.8 14.9 4 13.3 4 11.5c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-          <h3 class="service__name">Instagram・LINE公式の初期設定</h3>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 3. 制作の流れ -->
-    <section class="section section--tint" id="flow" aria-labelledby="flow-title">
-      <h2 class="section__title" id="flow-title">制作の流れ</h2>
-      <ol class="flow">
-        <li class="flow__step"><span class="flow__name">ご相談</span></li>
-        <li class="flow__step"><span class="flow__name">見本をお見せする</span></li>
-        <li class="flow__step"><span class="flow__name">制作</span></li>
-        <li class="flow__step"><span class="flow__name">公開</span></li>
-      </ol>
-    </section>
-
-    <!-- 4. よくある質問 -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <h2 class="section__title" id="faq-title">よくある質問</h2>
-      <div class="faq">
-        <details class="faq__item">
-          <summary>パソコンがなくても更新できますか？</summary>
-          <p>更新の進め方は、ご相談のときにお店に合わせて一緒に決めます。</p>
-        </details>
-        <details class="faq__item">
-          <summary>どれくらいでできますか？</summary>
-          <p>作るページの量や、載せる文章・写真のご用意状況によって変わります。目安は、ご相談で内容を伺ってからお伝えします。</p>
-        </details>
-        <details class="faq__item">
-          <summary>費用はどれくらいかかりますか？</summary>
-          <p>お見積りは無料。内容を伺ってからお出しします。</p>
-        </details>
+      <div class="section__inner">
+        <div class="section__head reveal">
+          <span class="label">01 — Service</span>
+          <h2 class="section__title" id="services-title">できること</h2>
+        </div>
+        <ol class="services">
+          <li class="service reveal">
+            <span class="service__num">01</span>
+            <h3 class="service__name">ホームページ制作</h3>
+            <p class="service__text">お店の雰囲気や強みがスマホで見やすく伝わる、ホームページや紹介ページ（LP）を作ります。</p>
+          </li>
+          <li class="service reveal">
+            <span class="service__num">02</span>
+            <h3 class="service__name">Googleマップの情報整理</h3>
+            <p class="service__text">店名や地域で検索されたときに迷わず見つかるよう、営業時間や案内などのお店の情報を整えます。</p>
+          </li>
+          <li class="service reveal">
+            <span class="service__num">03</span>
+            <h3 class="service__name">Instagram・LINE公式との連携</h3>
+            <p class="service__text">SNSでお店を知った人が、ホームページや相談先へ迷わず移れるようにつなげます。</p>
+          </li>
+          <li class="service reveal">
+            <span class="service__num">04</span>
+            <h3 class="service__name">スマホまわりの初期設定</h3>
+            <p class="service__text">Instagram と LINE公式の初期設定をはじめ、スマホでお店を見つけてもらうための土台を整えます。</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- 5. 問い合わせ -->
+    <!-- 02 制作実績 -->
+    <section class="section section--tint" id="works" aria-labelledby="works-title">
+      <div class="section__inner">
+        <div class="section__head reveal">
+          <span class="label">02 — Works</span>
+          <h2 class="section__title" id="works-title">制作実績</h2>
+        </div>
+        <div class="work-cards">
+          <!-- 実績1つ目：自社LP -->
+          <article class="work-card reveal">
+            <span class="work-card__num">01</span>
+            <div class="work-card__visual">
+              <div class="phone">
+                <div class="phone__screen">
+                  <img src="images/lp-1.jpg" width="750" height="1624" loading="lazy" decoding="async" alt="自社LPの最初の画面。神戸ポートタワーの写真の上に見出しと、公式LINEで相談するボタン">
+                </div>
+              </div>
+            </div>
+            <h3 class="work-card__title">自社LP</h3>
+            <dl class="work-card__scope">
+              <dt>担当範囲</dt>
+              <dd>構成・文章・デザイン・実装・公開</dd>
+            </dl>
+            <a class="text-link" href="works.html#work-01">くわしく見る</a>
+          </article>
+
+          <!-- 実績2つ目：このホームページ -->
+          <article class="work-card reveal">
+            <span class="work-card__num">02</span>
+            <div class="work-card__visual">
+              <div class="phone">
+                <div class="phone__screen" role="img" aria-label="このホームページをスマホで見たときの形。SOHAの文字、藍と白の面、大きな見出し">
+                  <div class="mock" aria-hidden="true">
+                    <div class="mock__bar">SOHA<i></i></div>
+                    <div class="mock__body">
+                      <span class="mock__label"></span>
+                      <span class="mock__line"></span>
+                      <span class="mock__line"></span>
+                      <span class="mock__line"></span>
+                      <span class="mock__button"></span>
+                    </div>
+                    <div class="mock__foot"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="work-card__title">このホームページ</h3>
+            <dl class="work-card__scope">
+              <dt>担当範囲</dt>
+              <dd>構成・デザイン・組み立て・更新の説明書づくり</dd>
+            </dl>
+            <a class="text-link" href="works.html#work-02">くわしく見る</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 制作の流れ -->
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <div class="section__inner">
+        <div class="section__head reveal">
+          <span class="label">03 — Flow</span>
+          <h2 class="section__title" id="flow-title">制作の流れ</h2>
+        </div>
+        <ol class="flow">
+          <li class="flow__step reveal">
+            <span class="flow__num">01</span>
+            <div class="flow__body">
+              <h3 class="flow__name">ご相談</h3>
+              <p class="flow__text">公式LINEで、お店のことと困っていることをお聞かせください。お見積りは無料です。</p>
+            </div>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">02</span>
+            <div class="flow__body">
+              <h3 class="flow__name">見本をお見せする</h3>
+              <p class="flow__text">作る前に、仕上がりの見本をスマホでお見せします。見てから決めていただけます。</p>
+            </div>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">03</span>
+            <div class="flow__body">
+              <h3 class="flow__name">制作</h3>
+              <p class="flow__text">見本をもとに、お店の文章と写真を入れて仕上げます。</p>
+            </div>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">04</span>
+            <div class="flow__body">
+              <h3 class="flow__name">公開</h3>
+              <p class="flow__text">公開します。その後の更新の進め方も、お店に合わせて決めます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 よくある質問 -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="section__inner">
+        <div class="section__head reveal">
+          <span class="label">04 — FAQ</span>
+          <h2 class="section__title" id="faq-title">よくある質問</h2>
+        </div>
+        <div class="faq reveal">
+          <details class="faq__item">
+            <summary>パソコンがなくても更新できますか？</summary>
+            <p>更新の進め方は、ご相談のときにお店に合わせて一緒に決めます。</p>
+          </details>
+          <details class="faq__item">
+            <summary>どれくらいでできますか？</summary>
+            <p>作るページの量や、載せる文章・写真のご用意状況によって変わります。目安は、ご相談で内容を伺ってからお伝えします。</p>
+          </details>
+          <details class="faq__item">
+            <summary>費用はどれくらいかかりますか？</summary>
+            <p>内容を伺ってからお見積りします（無料）。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 締め -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact__title" id="contact-title">まずはご相談ください</h2>
-      <p class="contact__text">お見積りは無料。内容を伺ってからお出しします。</p>
-      <a class="button button--accent button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+      <div class="contact__inner reveal">
+        <span class="label">Contact</span>
+        <h2 class="contact__title keep" id="contact-title">まずは、お店の話を<br>聞かせてください。</h2>
+        <p class="contact__text">内容を伺ってからお見積りします（無料）。</p>
+        <a class="button button--light button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__name">SOHA</p>
-    <p>神戸・長田のお店のホームページとスマホまわりを、スマホで見やすく整えます。</p>
-    <p><a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINE</a>　<a href="works.html">制作実績</a></p>
+    <div class="site-footer__inner">
+      <p class="site-footer__name">SOHA</p>
+      <p class="site-footer__text">神戸・長田のお店のホームページとスマホまわりを、スマホで見やすく整えます。</p>
+      <p class="site-footer__links"><a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINE</a><a href="works.html">制作実績</a></p>
+      <small>© SOHA</small>
+    </div>
   </footer>
+
+  <!-- 画面下に固定する相談ボタン（最初の画面を過ぎたら出る） -->
+  <div class="float-cta" aria-hidden="true">
+    <a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener" tabindex="-1">LINEで相談</a>
+  </div>
 </body>
 </html>

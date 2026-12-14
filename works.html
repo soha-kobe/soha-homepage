@@ -20,84 +20,144 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
 
+  <!-- 上の帯：左にSOHA、右にメニューボタン -->
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="SOHA トップへ">SOHA</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-button__text">MENU</span>
       <span class="menu-button__bars" aria-hidden="true"></span>
-      <span class="menu-button__label">メニュー</span>
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="サイト内">
-      <ul>
-        <li><a href="index.html#services">できること</a></li>
-        <li><a href="index.html#flow">制作の流れ</a></li>
-        <li><a href="index.html#faq">よくある質問</a></li>
-        <li><a href="works.html" aria-current="page">制作実績</a></li>
-        <li><a class="site-nav__cta" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">相談する</a></li>
-      </ul>
-    </nav>
   </header>
 
+  <!-- 全画面メニュー -->
+  <nav class="site-nav" id="site-nav" aria-label="サイト内">
+    <ol>
+      <li><a href="index.html#services"><span>01</span>できること</a></li>
+      <li><a href="works.html" aria-current="page"><span>02</span>制作実績</a></li>
+      <li><a href="index.html#flow"><span>03</span>制作の流れ</a></li>
+      <li><a href="index.html#faq"><span>04</span>よくある質問</a></li>
+    </ol>
+    <div class="site-nav__cta">
+      <a class="button button--light button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+    </div>
+  </nav>
+
   <main id="main">
-    <div class="page-head">
-      <h1 class="page-head__title">制作実績</h1>
-      <p class="page-head__lead">担当した範囲、使った技術、工夫した点をまとめています。</p>
+    <!-- 冒頭 -->
+    <div class="page-head" id="top">
+      <div class="page-head__inner">
+        <span class="label reveal">Works</span>
+        <h1 class="page-head__title reveal">制作実績</h1>
+        <p class="page-head__lead reveal">担当した範囲、使った技術、デザインの狙いをまとめています。</p>
+      </div>
     </div>
 
-    <section class="section" aria-label="実績の一覧">
-      <div class="works">
-
-        <!-- 実績1つ目：自社LP -->
-        <article class="work">
-          <h2 class="work__title">自社LP</h2>
-          <dl class="work__list">
-            <div><dt>担当範囲</dt><dd>自社サービスの紹介ページとして、構成・文章・デザイン・実装・公開までを担当。お悩み、できること、無料の試作動画、頼んでからの流れ、事例、よくある心配への答え、相談先までを1ページにまとめた。</dd></div>
-            <div><dt>使った技術</dt><dd>HTML・CSS・JavaScript。最初の画面は神戸の風景写真3枚のスライドショー、できることは横に送れるカード、試作動画の埋め込み、公式LINEへの相談ボタン。</dd></div>
-            <div><dt>工夫した点</dt><dd>スマホで読みやすいよう、区切りごとに大きく見せて、相談ボタンは各所に置いた。料金は載せず、まずは無料の試作を見てから決められる流れにした。動きを減らす設定のスマホでは、スライドの自動再生を止めるようにもした。</dd></div>
-          </dl>
-          <!-- LPのスマホ画面（幅375px）。横に送って見る。画像は images/lp-1.jpg〜lp-3.jpg -->
-          <p class="work__shots-note">スマホで見た画面（横に送れます）</p>
-          <ul class="work__shots" tabindex="0" aria-label="自社LPのスマホ画面 3枚">
-            <li><img src="images/lp-1.jpg" width="750" height="1624" loading="lazy" alt="自社LPの最初の画面。神戸ポートタワーの写真の上に見出しと、公式LINEで相談するボタン"></li>
-            <li><img src="images/lp-2.jpg" width="750" height="1624" loading="lazy" alt="自社LPのお手伝いできることの区切り。神戸の風景写真と、SNS運用のカード"></li>
-            <li><img src="images/lp-3.jpg" width="750" height="1624" loading="lazy" alt="自社LPのよくある心配への答えの区切り。質問を開け閉めできる形で並べている"></li>
-          </ul>
-        </article>
-
-        <!-- 実績2つ目：このホームページ -->
-        <article class="work">
-          <h2 class="work__title">このホームページ</h2>
-          <dl class="work__list">
-            <div><dt>担当範囲</dt><dd>ページの構成、デザイン、HTMLとCSSでの組み立て、スマホから文字を直すための説明書づくりまでを担当。</dd></div>
-            <div><dt>使った技術</dt><dd>HTML、CSS（JavaScriptはスマホのメニューの開け閉めだけ）</dd></div>
-            <div><dt>工夫した点</dt><dd>スマホで見ることを先に考えて作りました。</dd></div>
-          </dl>
-        </article>
-
-        <!-- 実績3つ目：飲食店のサイト（準備中） -->
-        <article class="work">
-          <h2 class="work__title">飲食店のサイト（神戸のバー）</h2>
-          <p class="work__status">準備中</p>
-          <dl class="work__list">
-            <div><dt>担当範囲</dt><dd>準備中</dd></div>
-            <div><dt>使った技術</dt><dd>準備中</dd></div>
-            <div><dt>工夫した点</dt><dd>準備中</dd></div>
-          </dl>
-        </article>
-
+    <!-- 実績1つ目：自社LP -->
+    <article class="work" id="work-01" aria-labelledby="work-01-title">
+      <div class="work__inner">
+        <span class="work__num reveal">01</span>
+        <h2 class="work__title reveal" id="work-01-title">自社LP</h2>
+        <!-- LPのスマホ画面。横に送って見る。画像は images/lp-1.jpg〜lp-3.jpg -->
+        <div class="work__visual reveal">
+          <div class="shots">
+            <div class="phone">
+              <div class="phone__screen">
+                <ul class="shots__track" tabindex="0" aria-label="自社LPのスマホ画面 3枚（横に送れます）">
+                  <li><img src="images/lp-1.jpg" width="750" height="1624" loading="lazy" decoding="async" alt="自社LPの最初の画面。神戸ポートタワーの写真の上に見出しと、公式LINEで相談するボタン"></li>
+                  <li><img src="images/lp-2.jpg" width="750" height="1624" loading="lazy" decoding="async" alt="自社LPのお手伝いできることの区切り。神戸の風景写真と、SNS運用のカード"></li>
+                  <li><img src="images/lp-3.jpg" width="750" height="1624" loading="lazy" decoding="async" alt="自社LPのよくある心配への答えの区切り。質問を開け閉めできる形で並べている"></li>
+                </ul>
+              </div>
+            </div>
+            <p class="shots__count" aria-hidden="true"><span class="shots__now">1</span> / 3　横に送れます</p>
+          </div>
+        </div>
+        <dl class="work__facts reveal">
+          <div><dt>担当範囲</dt><dd>構成・文章・デザイン・実装・公開</dd></div>
+          <div><dt>使った技術</dt><dd>HTML / CSS / JavaScript</dd></div>
+          <div><dt>工夫したこと</dt><dd>スマホでの読みやすさ、各所への相談導線、動きを減らす設定への配慮</dd></div>
+        </dl>
+        <div class="work__aim reveal">
+          <h3>デザインの狙い</h3>
+          <p>自社サービスの紹介ページとして、お悩みからできること、無料の試作動画、制作の流れ、よくある質問、相談先までを1ページにまとめました。スマホで迷わず読み進められるよう区切りごとに大きく見せ、最初の画面には神戸の風景写真3枚のスライドショーを配置しています。料金を先に並べるのではなく、まずは無料の試作を見てから判断できる流れを設計しました。動きを減らす設定の端末ではスライドの自動再生を止めるなど、見る人の環境にも配慮しています。</p>
+        </div>
       </div>
-    </section>
+    </article>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <h2 class="contact__title" id="contact-title">まずはご相談ください</h2>
-      <p class="contact__text">お見積りは無料。内容を伺ってからお出しします。</p>
-      <a class="button button--accent button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+    <!-- 実績2つ目：このホームページ -->
+    <article class="work" id="work-02" aria-labelledby="work-02-title">
+      <div class="work__inner">
+        <span class="work__num reveal">02</span>
+        <h2 class="work__title reveal" id="work-02-title">このホームページ</h2>
+        <div class="work__visual reveal">
+          <div class="phone">
+            <div class="phone__screen" role="img" aria-label="このホームページをスマホで見たときの形。SOHAの文字、藍と白の面、大きな見出し">
+              <div class="mock" aria-hidden="true">
+                <div class="mock__bar">SOHA<i></i></div>
+                <div class="mock__body">
+                  <span class="mock__label"></span>
+                  <span class="mock__line"></span>
+                  <span class="mock__line"></span>
+                  <span class="mock__line"></span>
+                  <span class="mock__button"></span>
+                </div>
+                <div class="mock__foot"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <dl class="work__facts reveal">
+          <div><dt>担当範囲</dt><dd>構成・デザイン・組み立て・更新の説明書づくり</dd></div>
+          <div><dt>使った技術</dt><dd>HTML / CSS / JavaScript（メニューの開け閉め・表示の動き・固定ボタン）</dd></div>
+          <div><dt>工夫したこと</dt><dd>スマホ最優先の設計、余白を活かした見せ方、軽快な表示</dd></div>
+        </dl>
+        <div class="work__aim reveal">
+          <h3>デザインの狙い</h3>
+          <p>見る人の多くがスマホであることを前提に、幅375pxでの読みやすさと押しやすさを最優先に設計しました。藍と温かい白を基調に差し色を1色だけへ絞り、広い余白と大きな見出し、番号つきの英字ラベルで情報がすっと入る構成にしています。実績を主役として大きく見せつつ、外部の書体やライブラリを読み込まない作りにして、トップページは画像を含めて合計約190KBに収めました。持ち主がスマホから文字を直しやすい素直なコードと、手順書の整備まで含めて仕上げています。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 実績3つ目：飲食店のサイト（準備中） -->
+    <article class="work" id="work-03" aria-labelledby="work-03-title">
+      <div class="work__inner">
+        <span class="work__num reveal">03</span>
+        <h2 class="work__title reveal" id="work-03-title">飲食店のサイト</h2>
+        <p class="work__status reveal">準備中</p>
+        <div class="work__visual reveal">
+          <div class="pending-box">準備中</div>
+        </div>
+        <dl class="work__facts reveal">
+          <div><dt>担当範囲</dt><dd>準備中</dd></div>
+          <div><dt>使った技術</dt><dd>準備中</dd></div>
+          <div><dt>工夫したこと</dt><dd>準備中</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 締め -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner reveal">
+        <span class="label">Contact</span>
+        <h2 class="contact__title keep" id="contact-title">まずは、お店の話を<br>聞かせてください。</h2>
+        <p class="contact__text">内容を伺ってからお見積りします（無料）。</p>
+        <a class="button button--light button--wide" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__name">SOHA</p>
-    <p>神戸・長田のお店のホームページとスマホまわりを、スマホで見やすく整えます。</p>
-    <p><a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINE</a>　<a href="index.html">トップへ</a></p>
+    <div class="site-footer__inner">
+      <p class="site-footer__name">SOHA</p>
+      <p class="site-footer__text">神戸・長田のお店のホームページとスマホまわりを、スマホで見やすく整えます。</p>
+      <p class="site-footer__links"><a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINE</a><a href="index.html">トップへ</a></p>
+      <small>© SOHA</small>
+    </div>
   </footer>
+
+  <!-- 画面下に固定する相談ボタン（冒頭を過ぎたら出る） -->
+  <div class="float-cta" aria-hidden="true">
+    <a href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener" tabindex="-1">LINEで相談</a>
+  </div>
 </body>
 </html>
