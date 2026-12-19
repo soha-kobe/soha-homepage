@@ -45,6 +45,7 @@
             <dd>水曜日</dd>
           </div>
         </dl>
+        <p class="hours__rating"><span aria-hidden="true">★★★★★</span> <strong>4.8</strong>（口コミ128件）<small>※見本の数字です</small></p>
       </section>
 
       <nav class="jump" aria-label="このページの中">
@@ -204,6 +205,17 @@
         <span class="map__walk">徒歩5分</span>
       </div>
 
+      <div class="reviews reveal" aria-labelledby="reviews-title">
+        <h3 class="reviews__title" id="reviews-title">Googleマップの口コミ</h3>
+        <p class="reviews__score"><span aria-hidden="true">★★★★★</span> <strong>4.8</strong>／5.0（128件）</p>
+        <blockquote class="reviews__item">
+          <p>「朝のモーニングが最高でした。また来ます」</p>
+          <footer>お客さまの声（見本）</footer>
+          <p class="reviews__reply">お店からの返信：ありがとうございます。またのお越しをお待ちしています。</p>
+        </blockquote>
+        <p class="note">※評価・件数・口コミは見本の数字と文章です。本番ではGoogleマップの口コミへつながり、返信も整えます。</p>
+      </div>
+
       <!-- 本番ではそれぞれ地図アプリ・電話・Instagramにつなぐ。見本なのでリンクなし -->
       <ul class="actions">
         <li><span class="btn btn--main" aria-disabled="true">地図アプリで開く</span></li>
@@ -213,11 +225,28 @@
       <p class="note">見本のため、ボタンはリンクしていません。本番では地図アプリ・電話・Instagramが開きます。</p>
     </section>
 
-    <!-- 5. 締め -->
+    <!-- 5. 予約・お問い合わせ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title reveal" id="contact-title">
+        <span class="section__en">Reserve</span>
+        席のご予約・お問い合わせ
+      </h2>
+      <div class="contact reveal">
+        <p>お電話でのご予約が確実です。4名さま以上は、前日までにご連絡ください。</p>
+        <p class="contact__tel">078-XXX-XXXX<small>見本のため架空の番号です。本番ではタップで電話がかかります</small></p>
+        <ul class="actions">
+          <li><span class="btn btn--main" aria-disabled="true">電話で席を予約する</span></li>
+          <li><span class="btn" aria-disabled="true">LINEで問い合わせる</span></li>
+        </ul>
+        <p class="note">見本のため、ボタンはリンクしていません。</p>
+      </div>
+    </section>
+
+    <!-- 6. 締め -->
     <section class="closing reveal" aria-labelledby="closing-title">
       <p class="closing__mark" aria-hidden="true">つ</p>
       <h2 class="closing__title" id="closing-title">今日の一杯を、<br>つむぎで。</h2>
-      <p class="closing__text">ご予約はいりません。<br>ふらっと、お立ち寄りください。</p>
+      <p class="closing__text">ふらっとでも、席のご予約でも。<br>お気軽にお立ち寄りください。</p>
     </section>
 
   </main>
@@ -226,6 +255,11 @@
     <p class="footer__name">カフェ つむぎ</p>
     <p class="footer__note">このページは制作見本です。掲載のお店・メニュー・価格・住所・電話番号はすべて架空です。写真はAIで作成した画像です。</p>
   </footer>
+
+  <nav class="fixed-cta" aria-label="予約と電話">
+    <a class="fixed-cta__main" href="#contact">席を予約する</a>
+    <a href="#contact">電話する</a>
+  </nav>
 
   <script>
     /* 今日の営業状態を日本時間で出す（営業 8:00〜18:00・L.O. 17:30・水曜定休）。

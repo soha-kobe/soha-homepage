@@ -505,7 +505,7 @@ a { color: inherit; }
 
 /* ===== v4: 動き強め・写真主役・大きな文字（2026-12-19） ===== */
 .progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--orange-btn);transform:scaleX(0);transform-origin:0 50%;z-index:50}
-.hero__photo{position:relative;height:min(56svh,520px)}
+.hero__photo{position:relative;height:min(47svh,520px)}
 .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:heroZoom 16s ease-in-out infinite alternate}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1.5%)}}
 .hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,36,23,.18),transparent 35%,rgba(59,36,23,.72) 88%)}
@@ -547,3 +547,20 @@ a { color: inherit; }
 }
 
 html,body{overflow-x:clip}
+
+/* ===== v5: 予約導線・口コミ連携（2026-12-19） ===== */
+body{padding-bottom:76px}
+.hours__rating{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:16px;color:var(--orange-text);font-weight:600}
+.hours__rating small{color:var(--brown-soft);font-weight:400;margin-left:6px}
+.reviews{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.reviews__title{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.reviews__score{color:var(--orange-text);font-weight:600;font-size:18px}
+.reviews__item{margin:14px 0 0;padding:14px;background:var(--cream);border-radius:12px}
+.reviews__item footer{color:var(--brown-soft);font-size:16px;margin-top:4px}
+.reviews__reply{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px}
+.contact__tel{font-family:var(--serif);font-size:30px;font-weight:600;margin:12px 0 4px;color:var(--orange-text)}
+.contact__tel small{display:block;font-family:var(--sans);font-size:16px;font-weight:400;color:var(--brown-soft)}
+.fixed-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;max-width:560px;margin:0 auto}
+.fixed-cta a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--paper);border:2px solid var(--orange-btn);color:var(--orange-text);font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 28px -8px rgba(59,36,23,.45)}
+.fixed-cta__main{background:var(--orange-btn)!important;color:#fff!important}
