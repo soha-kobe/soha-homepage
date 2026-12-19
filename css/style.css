@@ -909,3 +909,283 @@ html:not(.motion) .service::after { display: none; }
 .solution__screen>*{flex:none}
 .sol-row{padding:2px 8px 3px}.sol-row b{font-size:11px}.sol-pill{font-size:9px}
 .sol-progress{height:4px;margin-top:7px}.sol-done{margin-top:7px;padding:5px 7px}
+
+/* =========================================================
+   全体へ広げる動き（2026-12-19、持ち主の指定）
+   最初の画面の「札が整列する・金茶の線に光が流れる・
+   順に点灯して✓が付く」を、各セクションへ広げる。
+   読む部分は静かに、見出し・番号・線・カードだけ動かす。
+   ========================================================= */
+
+/* --- ページ全体をつなぐ金茶の線（スクロールで伸びる） --- */
+body::before {
+  content:""; position:fixed; top:0; left:0; right:0; height:3px; z-index:80;
+  background:linear-gradient(90deg, var(--kincha), var(--kincha-light));
+  box-shadow:0 0 10px rgba(207,174,120,.65);
+  transform:scaleX(var(--scroll-p,0)); transform-origin:left;
+  pointer-events:none;
+}
+
+/* --- 色の付いた区切り：細い縦線がゆっくり流れる --- */
+.section--tint, .work:nth-of-type(even) {
+  background-image:repeating-linear-gradient(90deg, rgba(29,54,64,.045) 0 1px, transparent 1px 72px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section--tint, .work:nth-of-type(even) { animation:tint-drift 46s linear infinite; }
+  @keyframes tint-drift { to { background-position:72px 0; } }
+}
+
+/* --- 区切りの見出し：せり上がり＋金茶の線＋光の点 --- */
+.section__head, .contact__inner { position:relative; }
+.section__head { padding-bottom:20px; }
+.section__head::after, .contact__inner::before {
+  content:""; position:absolute; left:0; bottom:0; width:min(220px,62%); height:2px;
+  background:linear-gradient(90deg, var(--kincha), var(--kincha-light), transparent);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 1.15s cubic-bezier(.76,0,.24,1) .3s;
+}
+.contact__inner::before { bottom:auto; top:-28px; }
+.motion .section__head.is-in::after, .motion .contact__inner.is-in::before { transform:scaleX(1); }
+html:not(.motion) .section__head::after, html:not(.motion) .contact__inner::before { transform:scaleX(1); }
+.motion .section__title, .motion .contact__title {
+  clip-path:inset(0 0 100% 0); transform:translateY(34px);
+  transition:clip-path 1.05s cubic-bezier(.16,1,.3,1) .12s, transform 1.05s cubic-bezier(.16,1,.3,1) .12s;
+}
+.motion .section__head.is-in .section__title,
+.motion .contact__inner.is-in .contact__title { clip-path:inset(0 0 -12% 0); transform:none; }
+.motion .section__head .label, .motion .contact__inner .label {
+  opacity:0; transform:translateX(-18px);
+  transition:opacity .7s ease, transform .8s cubic-bezier(.16,1,.3,1);
+}
+.motion .section__head.is-in .label, .motion .contact__inner.is-in .label { opacity:1; transform:none; }
+
+/* --- 01 できること：行が少し傾いて散らかり、整列して✓が付く --- */
+.motion .service { transform:translateY(46px) rotate(-.7deg); }
+.motion .service:nth-child(even) { transform:translateY(46px) rotate(.7deg); }
+.motion .service.is-in { transform:none; }
+.service__num, .work-card__num, .work__num, .flow__num { position:relative; }
+.service__num::after, .work-card__num::after, .work__num::after, .flow__num::after {
+  content:"✓"; position:absolute; top:-8px; right:-4px;
+  width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--kincha); color:#fff;
+  font-family:var(--font); font-size:12px; font-weight:700; line-height:1;
+  box-shadow:0 6px 14px -4px rgba(122,92,50,.65);
+  transform:scale(0) rotate(-30deg);
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1) .55s;
+}
+.flow__num::after { top:-6px; right:-6px; width:20px; height:20px; font-size:11px; transition-delay:.75s; }
+.work-card__num::after, .work__num::after { right:auto; left:44px; top:-4px; }
+.motion .service.is-in .service__num::after,
+.motion .work-card.is-in .work-card__num::after,
+.motion .work__num.is-in::after,
+.motion .flow__step.is-in .flow__num::after { transform:scale(1) rotate(0deg); }
+html:not(.motion) .service__num::after, html:not(.motion) .work-card__num::after,
+html:not(.motion) .work__num::after, html:not(.motion) .flow__num::after { display:none; }
+.service__name {
+  background-image:linear-gradient(var(--kincha-light), var(--kincha-light));
+  background-repeat:no-repeat; background-position:0 100%; background-size:0% 3px;
+  transition:background-size 1s cubic-bezier(.76,0,.24,1) .4s;
+}
+.motion .service.is-in .service__name { background-size:100% 3px; }
+/* 行の下線を光が走る */
+.service::before {
+  content:""; position:absolute; left:0; bottom:-2px; width:44px; height:3px; border-radius:99px;
+  background:var(--kincha-light); box-shadow:0 0 12px rgba(207,174,120,.9);
+  opacity:0; pointer-events:none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion .service.is-in::before { animation:line-light 1.5s cubic-bezier(.76,0,.24,1) .35s both; }
+  @keyframes line-light {
+    0% { left:0; opacity:0; } 18% { opacity:1; }
+    82% { opacity:1; } 100% { left:calc(100% - 44px); opacity:0; }
+  }
+}
+
+/* --- 02 制作実績：カードが整列し、スマホが傾きからまっすぐになる --- */
+.motion .work-card { transform:translateY(56px) rotate(-.8deg); }
+.motion .work-card:nth-child(even) { transform:translateY(56px) rotate(.8deg); }
+.motion .work-card.is-in { transform:none; }
+.work-card { position:relative; }
+.work-card::before {
+  content:""; position:absolute; left:0; right:0; top:-1px; height:3px;
+  background:linear-gradient(90deg, var(--kincha), var(--kincha-light), transparent);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 1.2s cubic-bezier(.76,0,.24,1) .25s;
+}
+.motion .work-card.is-in::before { transform:scaleX(1); }
+html:not(.motion) .work-card::before { transform:scaleX(1); }
+.work-card__visual {
+  background-image:
+    radial-gradient(420px 260px at 50% 42%, rgba(207,174,120,.28), transparent 68%),
+    repeating-linear-gradient(90deg, rgba(247,245,240,.07) 0 1px, transparent 1px 64px);
+  background-color:var(--ai);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-card__visual { animation:tint-drift 40s linear infinite; }
+}
+.motion .work-card .phone, .motion .work .phone {
+  transform:rotate(-4deg) translateY(38px) scale(.92);
+}
+.motion .work-card.is-in .phone, .motion .work__visual.is-in .phone { transform:none; }
+.motion .work-card__scope dt, .motion .work-card__scope dd,
+.motion .work-card__title, .motion .work-card .text-link {
+  opacity:0; transform:translateX(22px);
+  transition:opacity .7s ease, transform .85s cubic-bezier(.16,1,.3,1);
+}
+.motion .work-card.is-in .work-card__title { transition-delay:.35s; }
+.motion .work-card.is-in .work-card__scope dt { transition-delay:.5s; }
+.motion .work-card.is-in .work-card__scope dd { transition-delay:.62s; }
+.motion .work-card.is-in .text-link { transition-delay:.78s; }
+.motion .work-card.is-in .work-card__scope dt, .motion .work-card.is-in .work-card__scope dd,
+.motion .work-card.is-in .work-card__title, .motion .work-card.is-in .text-link {
+  opacity:1; transform:none;
+}
+
+/* --- 03 制作の流れ：線を光の点が降りていく --- */
+.flow__step::after {
+  content:""; position:absolute; left:23px; top:56px; width:9px; height:9px; border-radius:50%;
+  background:var(--kincha-light); box-shadow:0 0 14px rgba(207,174,120,.95);
+  opacity:0; pointer-events:none;
+}
+.flow__step:last-child::after { display:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion .flow__step.is-in::after { animation:flow-light 1.7s cubic-bezier(.76,0,.24,1) .55s both; }
+  @keyframes flow-light {
+    0% { top:56px; opacity:0; } 20% { opacity:1; }
+    80% { opacity:1; } 100% { top:calc(100% - 12px); opacity:0; }
+  }
+}
+.motion .flow__name, .motion .flow__text {
+  opacity:0; transform:translateX(24px);
+  transition:opacity .7s ease, transform .9s cubic-bezier(.16,1,.3,1);
+}
+.motion .flow__step.is-in .flow__name { transition-delay:.3s; }
+.motion .flow__step.is-in .flow__text { transition-delay:.45s; }
+.motion .flow__step.is-in .flow__name, .motion .flow__step.is-in .flow__text { opacity:1; transform:none; }
+
+/* --- 04 よくある質問：札が整列し、Qが点灯する --- */
+.motion .faq__item { transform:translateY(34px) rotate(-.5deg); }
+.motion .faq__item:nth-child(even) { transform:translateY(34px) rotate(.5deg); }
+.motion .faq.is-in .faq__item { transform:none; }
+.faq__item { position:relative; overflow:hidden; }
+.faq__item::before {
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg, var(--kincha), var(--kincha-light));
+  transform:scaleY(0); transform-origin:top;
+  transition:transform .9s cubic-bezier(.76,0,.24,1);
+}
+.motion .faq.is-in .faq__item::before { transform:scaleY(1); }
+html:not(.motion) .faq__item::before { transform:scaleY(1); }
+.faq__item summary::before {
+  width:30px; height:30px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--kincha); background:transparent;
+  transition:background-color .5s ease, color .5s ease, transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+.motion .faq.is-in .faq__item summary::before { background:var(--kincha); color:#fff; }
+.faq__item[open] summary::before { background:var(--ai); border-color:var(--ai); color:var(--on-ai); transform:scale(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq__item[open] p { animation:faq-open .55s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes faq-open { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+}
+
+/* --- 締め：見出しが点灯し、ボタンに光が走る --- */
+.contact__title { text-shadow:0 2px 30px rgba(0,0,0,.45); }
+.motion .contact__text, .motion .contact .button {
+  opacity:0; transform:translateY(26px);
+  transition:opacity .8s ease, transform .95s cubic-bezier(.16,1,.3,1);
+}
+.motion .contact__inner.is-in .contact__text { transition-delay:.45s; }
+.motion .contact__inner.is-in .button { transition-delay:.62s; }
+.motion .contact__inner.is-in .contact__text,
+.motion .contact__inner.is-in .button { opacity:1; transform:none; }
+.button { position:relative; overflow:hidden; }
+.button::before {
+  content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%;
+  background:linear-gradient(100deg, transparent, rgba(207,174,120,.5), transparent);
+  transform:skewX(-18deg); pointer-events:none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion .contact__inner.is-in .button::before { animation:button-shine 1.5s ease 1.15s both; }
+  .button:hover::before { animation:button-shine .9s ease both; }
+  @keyframes button-shine { from { left:-70%; } to { left:125%; } }
+}
+
+/* --- 実績ページ：番号・見出し・事実の行が順に点灯する --- */
+.motion .work__title {
+  clip-path:inset(0 0 100% 0); transform:translateY(28px);
+  transition:clip-path 1s cubic-bezier(.16,1,.3,1) .1s, transform 1s cubic-bezier(.16,1,.3,1) .1s, opacity .8s ease;
+}
+.motion .work__title.is-in { clip-path:inset(0 0 -12% 0); transform:none; }
+.motion .work__facts div, .motion .work__aim h3, .motion .work__aim p {
+  opacity:0; transform:translateX(24px);
+  transition:opacity .7s ease, transform .9s cubic-bezier(.16,1,.3,1);
+}
+.motion .work__facts.is-in div:nth-child(1) { transition-delay:.1s; }
+.motion .work__facts.is-in div:nth-child(2) { transition-delay:.26s; }
+.motion .work__facts.is-in div:nth-child(3) { transition-delay:.42s; }
+.motion .work__aim.is-in p { transition-delay:.18s; }
+.motion .work__facts.is-in div, .motion .work__aim.is-in h3, .motion .work__aim.is-in p {
+  opacity:1; transform:none;
+}
+.work__facts div { position:relative; }
+.work__facts div::after {
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:var(--kincha); transform:scaleX(0); transform-origin:left;
+  transition:transform 1.05s cubic-bezier(.76,0,.24,1) .3s;
+}
+.motion .work__facts.is-in div::after { transform:scaleX(1); }
+html:not(.motion) .work__facts div::after { transform:scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .pending-box { animation:pending-pulse 2.6s ease-in-out infinite; }
+  @keyframes pending-pulse {
+    0%,100% { box-shadow:0 0 0 rgba(207,174,120,0); }
+    50% { box-shadow:0 0 34px rgba(207,174,120,.38); }
+  }
+}
+
+/* --- 一番下の帯 --- */
+.site-footer__name::after { content:"."; color:var(--kincha-light); }
+.motion .site-footer__inner { opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform 1s cubic-bezier(.16,1,.3,1); }
+.motion .site-footer__inner.is-in { opacity:1; transform:none; }
+
+/* --- 広い画面：流れの光は横へ走る --- */
+@media (min-width:768px) {
+  .flow__step::after { left:56px; top:23px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .flow__step.is-in::after { animation-name:flow-light-x; }
+    @keyframes flow-light-x {
+      0% { left:56px; opacity:0; } 20% { opacity:1; }
+      80% { opacity:1; } 100% { left:calc(100% + 14px); opacity:0; }
+    }
+  }
+}
+
+/* --- 動きを減らす設定：追加分も全部止めて、最初から全部見せる --- */
+@media (prefers-reduced-motion: reduce) {
+  body::before, .service::before, .flow__step::after { display:none !important; }
+  .section__head::after, .contact__inner::before, .work-card::before,
+  .faq__item::before, .work__facts div::after {
+    transform:scale(1) !important; transition:none !important;
+  }
+  .motion .section__title, .motion .contact__title, .motion .work__title {
+    clip-path:none !important; transform:none !important; transition:none !important;
+  }
+  .motion .section__head .label, .motion .contact__inner .label,
+  .motion .work-card__scope dt, .motion .work-card__scope dd,
+  .motion .work-card__title, .motion .work-card .text-link,
+  .motion .flow__name, .motion .flow__text,
+  .motion .contact__text, .motion .contact .button,
+  .motion .work__facts div, .motion .work__aim h3, .motion .work__aim p,
+  .motion .site-footer__inner {
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  .service__num::after, .work-card__num::after, .work__num::after, .flow__num::after {
+    display:none !important;
+  }
+  .section--tint, .work:nth-of-type(even), .work-card__visual,
+  .pending-box, .faq__item[open] p, .button::before {
+    animation:none !important;
+  }
+}

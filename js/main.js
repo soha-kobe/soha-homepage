@@ -68,8 +68,16 @@
     hero.style.setProperty('--hero-p', p.toFixed(3));
   }
 
+  // ページ全体をつなぐ金茶の線を、スクロールの進み具合で伸ばす
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty('--scroll-p', p.toFixed(3));
+  }
+
   function updateFloat() {
     ticking = false;
+    updateProgress();
     if (!floatCta || !start || !contact) return;
     var passedStart = start.getBoundingClientRect().bottom < 0;
     var beforeContact = contact.getBoundingClientRect().top > window.innerHeight;
