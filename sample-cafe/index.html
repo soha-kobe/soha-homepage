@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fdf6ec">
+  <title>カフェ つむぎ｜神戸の喫茶（制作見本）</title>
+  <meta name="description" content="神戸のカフェ『カフェ つむぎ』の見本ページです。店舗・内容はすべて架空です。">
+  <link rel="stylesheet" href="css/style-v3.css">
+</head>
+<body>
+
+  <p class="sample-bar">制作見本｜お店・内容は架空です。写真はAIで作成した画像です</p>
+
+  <!-- 1. 最初の画面：写真は細めの帯にして、店名と営業時間を375px×667pxの中に収める -->
+  <header class="hero">
+    <div class="hero__photo">
+      <img src="images/hero.svg" width="1920" height="1280" fetchpriority="high"
+           alt="窓ぎわの木のテーブルに、カフェラテといちごのショートケーキ。窓の外に港の景色">
+      <div class="hero__overlay">
+        <p class="hero__kicker">神戸の喫茶 — CAFE TSUMUGI</p>
+        <h1 class="hero__name"><span class="hero__name-sub">カフェ</span><span class="hero__name-main">つむぎ</span></h1>
+        <p class="hero__catch">一杯ずつ、ていねいに。ほっと一息つける場所です。</p>
+      </div>
+    </div>
+
+    <div class="hero__inner">
+
+      <section class="hours" aria-labelledby="hours-title">
+        <h2 class="hours__title" id="hours-title">営業時間</h2>
+        <!-- 今日の状態（JSが動く時だけ表示。日本時間で判定） -->
+        <p class="hours__now" id="hours-now" hidden></p>
+        <dl class="hours__list">
+          <div class="hours__row">
+            <dt>営業</dt>
+            <dd><strong>8:00〜18:00</strong><small>L.O. 17:30</small></dd>
+          </div>
+          <div class="hours__row">
+            <dt>朝</dt>
+            <dd>モーニング 8:00〜10:30</dd>
+          </div>
+          <div class="hours__row">
+            <dt>定休</dt>
+            <dd>水曜日</dd>
+          </div>
+        </dl>
+      </section>
+
+      <nav class="jump" aria-label="このページの中">
+        <ul>
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#inside">店内</a></li>
+          <li><a href="#access">アクセス</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>COFFEE — CAKE — MORNING — KOBE —&nbsp;</span><span>COFFEE — CAKE — MORNING — KOBE —&nbsp;</span></div></div>
+
+  <main>
+
+    <!-- 2. おすすめメニュー（3品とも、写真に写っている品） -->
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <h2 class="section__title reveal" id="menu-title">
+        <span class="section__en">Menu</span>
+        おすすめの3品
+      </h2>
+
+      <ol class="menu">
+        <li class="menu__item reveal">
+          <div class="menu__photo">
+            <img src="images/menu2.svg" width="1920" height="1280" loading="lazy"
+                 alt="陶器の皿に、ハムとアボカドとトマトをはさんだパンのサンドイッチ">
+          </div>
+          <div class="menu__body">
+            <p class="menu__no">1つ目</p>
+            <h3 class="menu__name">ハムとアボカドのサンドイッチ</h3>
+            <p class="menu__text">香ばしいパンに、ハム・チーズ・アボカド・トマト・レタスをたっぷり。ランチにどうぞ。</p>
+            <p class="menu__price">880<span>円</span></p>
+          </div>
+        </li>
+        <li class="menu__item reveal">
+          <div class="menu__photo">
+            <img src="images/menu1.svg" width="1920" height="1280" loading="lazy"
+                 alt="ガラスの器に入ったカラメルのプリンと、カフェラテのカップ">
+          </div>
+          <div class="menu__body">
+            <p class="menu__no">2つ目</p>
+            <h3 class="menu__name">固めのカスタードプリン</h3>
+            <p class="menu__text">卵と牛乳と砂糖だけ。ほろ苦いカラメルと一緒にどうぞ。</p>
+            <p class="menu__price">450<span>円</span></p>
+          </div>
+        </li>
+        <li class="menu__item reveal">
+          <div class="menu__photo menu__photo--cake">
+            <img src="images/hero.svg" width="1920" height="1280" loading="lazy"
+                 alt="木のテーブルに、カフェラテといちごのショートケーキ">
+          </div>
+          <div class="menu__body">
+            <p class="menu__no">3つ目</p>
+            <h3 class="menu__name">いちごのショートケーキとカフェラテ</h3>
+            <p class="menu__text">ふんわりスポンジにいちごをはさんだケーキと、ラテアートのカフェラテのセット。</p>
+            <p class="menu__price">1,100<span>円</span></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="menu-extra reveal">
+        <!-- 写真に写っている品を、すべてメニューに載せる -->
+        <div class="more-menu">
+          <h3 class="more-menu__title">そのほかのメニュー</h3>
+          <dl class="price-list">
+            <div class="price-list__row"><dt>つむぎブレンド</dt><dd>550円</dd></div>
+            <div class="price-list__row"><dt>カフェラテ</dt><dd>600円</dd></div>
+            <div class="price-list__row"><dt>クロワッサン</dt><dd>320円</dd></div>
+            <div class="price-list__row"><dt>いちごのショートケーキ</dt><dd>580円</dd></div>
+          </dl>
+        </div>
+
+        <div class="morning">
+          <h3 class="morning__title">モーニング <span>8:00〜10:30</span></h3>
+          <p class="morning__text">お好きなドリンクに、厚切りバタートーストかクロワッサンが付きます。ドリンク代＋200円。</p>
+        </div>
+      </div>
+
+      <p class="note">価格は税込です。</p>
+    </section>
+
+    <!-- 3. 店内の様子 -->
+    <section class="section section--warm" id="inside" aria-labelledby="inside-title">
+      <div class="section__wrap">
+        <h2 class="section__title reveal" id="inside-title">
+          <span class="section__en">Inside</span>
+          店内の様子
+        </h2>
+
+        <figure class="photo reveal">
+          <img src="images/interior.svg" width="1920" height="1280" loading="lazy"
+               alt="木のカウンターと背の高い椅子が並ぶ店内。カウンターにカフェラテとクロワッサン">
+        </figure>
+
+        <div class="inside reveal">
+          <p>扉を開けると、まず豆を挽く音と香りが迎えてくれます。</p>
+          <p>席はカウンター6席とテーブル2卓。窓ぎわのカウンターは、朝の光がいちばんよく入る場所です。</p>
+          <p>BGMは小さめに。本を読む方、ひとりでぼんやりする方、ゆっくり話したいおふたり。それぞれの過ごし方で大丈夫です。</p>
+        </div>
+
+        <ul class="tags">
+          <li>カウンター6席</li>
+          <li>テーブル2卓</li>
+          <li>全席禁煙</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 店舗情報・アクセス -->
+    <section class="section" id="access" aria-labelledby="access-title">
+      <h2 class="section__title reveal" id="access-title">
+        <span class="section__en">Information</span>
+        店舗情報・アクセス
+      </h2>
+
+      <dl class="info reveal">
+        <div class="info__row">
+          <dt>住所</dt>
+          <dd>神戸市〇〇区〇〇町1-2-3<small>見本のため架空の住所です</small></dd>
+        </div>
+        <div class="info__row">
+          <dt>道順</dt>
+          <dd>〇〇駅から歩いて5分</dd>
+        </div>
+        <div class="info__row">
+          <dt>営業</dt>
+          <dd>8:00〜18:00（L.O. 17:30）</dd>
+        </div>
+        <div class="info__row">
+          <dt>朝</dt>
+          <dd>モーニング 8:00〜10:30</dd>
+        </div>
+        <div class="info__row">
+          <dt>定休</dt>
+          <dd>水曜日</dd>
+        </div>
+        <div class="info__row">
+          <dt>支払い</dt>
+          <dd>現金、クレジットカード、交通系IC、QRコード決済</dd>
+        </div>
+        <div class="info__row">
+          <dt>電話</dt>
+          <dd>078-XXX-XXXX<small>見本のため架空の番号です</small></dd>
+        </div>
+        <div class="info__row">
+          <dt>駐車場</dt>
+          <dd>なし（近くのコインパーキングをご利用ください）</dd>
+        </div>
+      </dl>
+
+      <div class="map reveal" role="img" aria-label="地図の見本。駅から店までの道を線で示した図">
+        <span class="map__station">〇〇駅</span>
+        <span class="map__road" aria-hidden="true"></span>
+        <span class="map__shop">つむぎ</span>
+        <span class="map__walk">徒歩5分</span>
+      </div>
+
+      <!-- 本番ではそれぞれ地図アプリ・電話・Instagramにつなぐ。見本なのでリンクなし -->
+      <ul class="actions">
+        <li><span class="btn btn--main" aria-disabled="true">地図アプリで開く</span></li>
+        <li><span class="btn" aria-disabled="true">電話をかける</span></li>
+        <li><span class="btn" aria-disabled="true">Instagramを見る</span></li>
+      </ul>
+      <p class="note">見本のため、ボタンはリンクしていません。本番では地図アプリ・電話・Instagramが開きます。</p>
+    </section>
+
+    <!-- 5. 締め -->
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <p class="closing__mark" aria-hidden="true">つ</p>
+      <h2 class="closing__title" id="closing-title">今日の一杯を、<br>つむぎで。</h2>
+      <p class="closing__text">ご予約はいりません。<br>ふらっと、お立ち寄りください。</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer__name">カフェ つむぎ</p>
+    <p class="footer__note">このページは制作見本です。掲載のお店・メニュー・価格・住所・電話番号はすべて架空です。写真はAIで作成した画像です。</p>
+  </footer>
+
+  <script>
+    /* 今日の営業状態を日本時間で出す（営業 8:00〜18:00・L.O. 17:30・水曜定休）。
+       JSが動かない時は何も出さず、下の営業時間の表だけが見える */
+    (function () {
+      var el = document.getElementById('hours-now');
+      if (!el || !window.Intl) return;
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Tokyo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; };
+      var day = get('weekday');
+      var min = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+      var text, state;
+      if (day === 'Wed') { text = '今日は定休日です（水曜日）'; state = 'closed'; }
+      else if (min >= 480 && min < 630) { text = 'ただいま営業中・モーニングの時間です'; state = 'open'; }
+      else if (min >= 630 && min < 1050) { text = 'ただいま営業中です'; state = 'open'; }
+      else if (min >= 1050 && min < 1080) { text = 'まもなく閉店です（L.O.を過ぎました）'; state = 'soon'; }
+      else if (min < 480) { text = '今日は8:00に開きます'; state = 'closed'; }
+      else { text = '今日の営業は終わりました'; state = 'closed'; }
+      el.textContent = text;
+      el.setAttribute('data-state', state);
+      el.hidden = false;
+    })();
+  </script>
+  <script>
+    (function(){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('js-anim');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+      var bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+      addEventListener('scroll',function(){var h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
+    })();
+  </script>
+</body>
+</html>
