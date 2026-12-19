@@ -1,5 +1,5 @@
 // SOHA の動き（4つだけ）
-// 1つ目: メニューの開け閉め  2つ目: スクロールでふわっと出す
+// 1つ目: メニューの開け閉め  2つ目: スクロールで出す＋最初の画面のスマホをまっすぐにする
 // 3つ目: 画面下の相談ボタンの出し入れ  4つ目: 実績の画面見本の「1 / 3」表示
 // JavaScriptが動かなくても、文字とリンクは全部見えるように作っています。
 (function () {
@@ -58,6 +58,15 @@
   var start = document.getElementById('top');
   var contact = document.getElementById('contact');
   var ticking = false;
+  var hero = document.querySelector('.hero');
+
+  // 最初の画面をスクロールするほど、傾いたスマホ画面がまっすぐになる
+  function updateHero() {
+    if (!hero || reduce) return;
+    var r = hero.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height * 0.7)));
+    hero.style.setProperty('--hero-p', p.toFixed(3));
+  }
 
   function updateFloat() {
     ticking = false;
@@ -73,10 +82,14 @@
 
   if (floatCta) {
     window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(updateFloat); }
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () { updateFloat(); updateHero(); });
+      }
     }, { passive: true });
-    window.addEventListener('resize', updateFloat);
+    window.addEventListener('resize', function () { updateFloat(); updateHero(); });
     updateFloat();
+    updateHero();
   }
 
   /* ---------- 4つ目: 実績の画面見本の「1 / 3」 ---------- */

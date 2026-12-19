@@ -21,6 +21,9 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
 
+  <!-- 開幕のカーテン（動きを減らす設定では出ません） -->
+  <div class="curtain" aria-hidden="true"><span>SOHA</span></div>
+
   <!-- 上の帯：左にSOHA、右にメニューボタン -->
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="SOHA トップへ">SOHA</a>
@@ -46,15 +49,69 @@
   <main id="main">
     <!-- 最初の画面 -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"><img src="images/hero-street.svg" width="1600" height="761" fetchpriority="high" decoding="async" alt=""></div>
       <div class="hero__inner">
-        <span class="label reveal">Web Design Studio / Kobe</span>
-        <h1 class="hero__title keep reveal" id="hero-title">神戸のお店を、<br>スマホで<br>選ばれる店に。</h1>
-        <p class="hero__lead reveal">検索されたとき、ちゃんと伝わる。<br>ホームページとスマホまわりを、<br>まとめて整えます。</p>
-        <div class="hero__actions reveal">
-          <a class="button button--primary" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+        <div class="hero__text">
+          <span class="label hero-in" style="--d:.55s">Web Design Studio / Kobe</span>
+          <h1 class="hero__title keep" id="hero-title"><span class="line"><span class="line__inner" style="--d:.65s">神戸のお店を、</span></span><span class="line"><span class="line__inner" style="--d:.78s">スマホで</span></span><span class="line"><span class="line__inner" style="--d:.91s">選ばれる店に。</span></span></h1>
+          <p class="hero__lead hero-in" style="--d:1.15s">検索されたとき、ちゃんと伝わる。<br>スマホまわりを、まとめて整えます。</p>
+          <div class="hero__actions hero-in" style="--d:1.3s">
+            <a class="button button--light" href="https://lin.ee/nG8dkNG" target="_blank" rel="noopener">公式LINEで相談する</a>
+            <a class="hero__works-link" href="#works">制作実績を見る</a>
+          </div>
+          <ul class="hero__tags hero-in" style="--d:1.45s" aria-label="できること">
+            <li>Googleマップ</li>
+            <li>口コミ返信</li>
+            <li>Instagram</li>
+            <li>LINE公式</li>
+            <li>管理者の整理</li>
+          </ul>
         </div>
+        <figure class="hero__visual hero-in hero-in--visual" style="--d:1.05s">
+          <!-- ソリューションが動く舞台：散らかった5つが整列してスマホにつながる -->
+          <div class="solution" role="img" aria-label="Googleマップ、口コミ返信、Instagram、LINE公式、管理者の整理が、散らかった状態から整ってスマホにつながる動きのイメージ">
+            <svg class="solution__lines" viewBox="0 0 360 540" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wire wire--1" d="M74 74 C130 90 150 150 168 205"/>
+              <path class="wire wire--2" d="M286 74 C230 90 210 150 192 205"/>
+              <path class="wire wire--3" d="M58 252 C105 252 135 252 158 252"/>
+              <path class="wire wire--4" d="M302 252 C255 252 225 252 202 252"/>
+              <path class="wire wire--5" d="M74 430 C130 414 150 354 168 300"/>
+              <path class="wire wire--6" d="M286 430 C230 414 210 354 192 300"/>
+            </svg>
+            <div class="phone solution__phone">
+              <div class="phone__screen solution__screen" aria-hidden="true">
+                <div class="sol-head"><span>お店のスマホ</span><i></i></div>
+                <div class="sol-status"><span class="sol-status__before">ばらばら…</span><span class="sol-status__after">まとめて整いました</span></div>
+                <ul class="sol-rows">
+                  <li class="sol-row sol-row--1"><b>Googleマップ</b><span class="sol-pill">営業時間を整理</span></li>
+                  <li class="sol-row sol-row--2"><b>口コミ返信</b><span class="sol-pill">返信できる状態に</span></li>
+                  <li class="sol-row sol-row--3"><b>Instagram</b><span class="sol-pill">相談先へつなぐ</span></li>
+                  <li class="sol-row sol-row--4"><b>LINE公式</b><span class="sol-pill">入口をひとつに</span></li>
+                  <li class="sol-row sol-row--5"><b>管理者の整理</b><span class="sol-pill">誰が持つか明確に</span></li>
+                </ul>
+                <div class="sol-progress"><span></span></div>
+                <div class="sol-done">✓ ちゃんと伝わる</div>
+              </div>
+            </div>
+            <div class="chip chip--map" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>マップ</span><i>✓</i></div>
+            <div class="chip chip--review" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 4 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.3l5-.7L12 4Z"/></svg><span>口コミ</span><i>✓</i></div>
+            <div class="chip chip--insta" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" class="fill"/></svg><span>Instagram</span><i>✓</i></div>
+            <div class="chip chip--line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16.5H9l-4.2 3.6v-3.6H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5Z"/></svg><span>LINE公式</span><i>✓</i></div>
+            <div class="chip chip--admin" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="4.5"/><path d="m11.8 11.2 7-7M16 6.8l3 3M13.4 9.4l2.4 2.4"/></svg><span>管理者</span><i>✓</i></div>
+            <div class="chip chip--hp" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9.5h16M7 7.2h.01M10 7.2h.01"/></svg><span>ホームページ</span><i>✓</i></div>
+          </div>
+          <figcaption>散らかったスマホまわりが、まとめて整う動き（イメージ）</figcaption>
+        </figure>
       </div>
     </section>
+
+    <!-- 英字が流れる帯 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>WEB DESIGN STUDIO — KOBE — SOHA — WEB DESIGN STUDIO — KOBE — SOHA —&nbsp;</span>
+        <span>WEB DESIGN STUDIO — KOBE — SOHA — WEB DESIGN STUDIO — KOBE — SOHA —&nbsp;</span>
+      </div>
+    </div>
 
     <!-- 01 できること -->
     <section class="section" id="services" aria-labelledby="services-title">
@@ -123,13 +180,12 @@
                   <div class="mock" aria-hidden="true">
                     <div class="mock__bar">SOHA<i></i></div>
                     <div class="mock__body">
-                      <span class="mock__label"></span>
-                      <span class="mock__line"></span>
-                      <span class="mock__line"></span>
-                      <span class="mock__line"></span>
-                      <span class="mock__button"></span>
+                      <span class="mock__label">WEB DESIGN STUDIO / KOBE</span>
+                      <p class="mock__title">神戸のお店を、<br>スマホで<br>選ばれる店に。</p>
+                      <p class="mock__lead">検索されたとき、ちゃんと伝わる。</p>
+                      <span class="mock__button">公式LINEで相談する</span>
                     </div>
-                    <div class="mock__foot"><span></span><span></span><span></span></div>
+                    <div class="mock__foot"><span>01　できること</span><span>02　制作実績</span><span>03　制作の流れ</span></div>
                   </div>
                 </div>
               </div>
@@ -211,6 +267,12 @@
 
     <!-- 締め -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__marquee" aria-hidden="true">
+        <div class="contact__marquee-track">
+          <span>SOHA — KOBE — SOHA — KOBE —&nbsp;</span>
+          <span>SOHA — KOBE — SOHA — KOBE —&nbsp;</span>
+        </div>
+      </div>
       <div class="contact__inner reveal">
         <span class="label">Contact</span>
         <h2 class="contact__title keep" id="contact-title">まずは、お店の話を<br>聞かせてください。</h2>

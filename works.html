@@ -21,6 +21,9 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
 
+  <!-- 開幕のカーテン（動きを減らす設定では出ません） -->
+  <div class="curtain" aria-hidden="true"><span>SOHA</span></div>
+
   <!-- 上の帯：左にSOHA、右にメニューボタン -->
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="SOHA トップへ">SOHA</a>
@@ -47,9 +50,9 @@
     <!-- 冒頭 -->
     <div class="page-head" id="top">
       <div class="page-head__inner">
-        <span class="label reveal">Works</span>
-        <h1 class="page-head__title reveal">制作実績</h1>
-        <p class="page-head__lead reveal">担当した範囲、使った技術、デザインの狙いをまとめています。</p>
+        <span class="label hero-in" style="--d:.55s">Works</span>
+        <h1 class="page-head__title"><span class="line"><span class="line__inner" style="--d:.65s">制作実績</span></span></h1>
+        <p class="page-head__lead hero-in" style="--d:.95s">担当した範囲、使った技術、<br>デザインの狙いをまとめています。</p>
       </div>
     </div>
 
@@ -96,13 +99,12 @@
               <div class="mock" aria-hidden="true">
                 <div class="mock__bar">SOHA<i></i></div>
                 <div class="mock__body">
-                  <span class="mock__label"></span>
-                  <span class="mock__line"></span>
-                  <span class="mock__line"></span>
-                  <span class="mock__line"></span>
-                  <span class="mock__button"></span>
+                  <span class="mock__label">WEB DESIGN STUDIO / KOBE</span>
+                  <p class="mock__title">神戸のお店を、<br>スマホで<br>選ばれる店に。</p>
+                  <p class="mock__lead">検索されたとき、ちゃんと伝わる。</p>
+                  <span class="mock__button">公式LINEで相談する</span>
                 </div>
-                <div class="mock__foot"><span></span><span></span><span></span></div>
+                <div class="mock__foot"><span>01　できること</span><span>02　制作実績</span><span>03　制作の流れ</span></div>
               </div>
             </div>
           </div>
@@ -138,6 +140,12 @@
 
     <!-- 締め -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__marquee" aria-hidden="true">
+        <div class="contact__marquee-track">
+          <span>SOHA — KOBE — SOHA — KOBE —&nbsp;</span>
+          <span>SOHA — KOBE — SOHA — KOBE —&nbsp;</span>
+        </div>
+      </div>
       <div class="contact__inner reveal">
         <span class="label">Contact</span>
         <h2 class="contact__title keep" id="contact-title">まずは、お店の話を<br>聞かせてください。</h2>
